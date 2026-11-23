@@ -1,2 +1,53 @@
 class Product < ApplicationRecord
+  belongs_to :category
+
+  has_many :order_items,
+           dependent: :restrict_with_exception
+
+  has_one_attached :image
+
+  validates :name,
+            presence: true,
+            uniqueness: true
+
+  validates :description,
+            presence: true,
+            length: { minimum: 50 }
+
+  validates :price,
+            presence: true,
+            numericality: {
+              greater_than: 0
+            }
+
+  validates :stock_quantity,
+            numericality: {
+              greater_than_or_equal_to: 0
+            }
+
+  scope :active, -> { where(active: true) }
+
+  scope :featured, -> { where(featured: true) }
+
+  scope :on_sale, -> { where(on_sale: true) }
+
+  scope :recent, -> {
+    order(updated_at: :desc)
+  }
+
+  def in_stock?
+    stock_quantity.positive?
+  end
+
+  def thumbnail
+    image.variant(
+      resize_to_fill: [200, 200]
+    )
+end
+
+  def medium
+    image.variant(
+      resize_to_limit: [600, 600]
+    )
+  end
 end
