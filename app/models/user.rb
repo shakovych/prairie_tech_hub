@@ -5,8 +5,7 @@ class User < ApplicationRecord
          :rememberable,
          :validatable
 
-  belongs_to :province,
-             optional: true
+  belongs_to :province
 
   has_many :orders,
            dependent: :destroy
