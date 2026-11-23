@@ -18,3 +18,8 @@ load Rails.root.join(
 load Rails.root.join(
   "db/seeds/products.rb"
 )
+AdminUser.create!(email: 'admin@example.com', password: 'password', password_confirmation: 'password') if Rails.env.development?
+
+load Rails.root.join(
+  "db/seeds/admin.rb"
+)

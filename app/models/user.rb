@@ -16,6 +16,15 @@ class User < ApplicationRecord
   validates :last_name,
             presence: true
 
+  validates :address,
+          presence: true
+
+  validates :city,
+            presence: true
+
+  validates :province,
+            presence: true
+
   validates :postal_code,
             length: {
               minimum: 6
