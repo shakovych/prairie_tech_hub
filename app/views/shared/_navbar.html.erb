@@ -1,0 +1,13 @@
+<% if user_signed_in? &&
+      current_user.admin? %>
+
+  <li class="nav-item">
+    <%= link_to(
+          "Admin",
+          "/admin",
+          class: "nav-link"
+        )
+    %>
+  </li>
+
+<% end %>

@@ -31,4 +31,14 @@ class ApplicationController < ActionController::Base
       ]
     )
   end
+
+  def authenticate_admin_user!
+    authenticate_user!
+
+    unless current_user&.admin?
+      redirect_to root_path,
+                  alert: "Unauthorized"
+    end
+  end
+helper_method :authenticate_admin_user!
 end
