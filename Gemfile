@@ -33,6 +33,7 @@ gem "ransack"
 
 gem "kaminari"
 
+gem "json", "~> 2.7"
 
 gem "stripe"
 
