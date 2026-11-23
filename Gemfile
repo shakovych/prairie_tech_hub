@@ -1,7 +1,7 @@
 source "https://rubygems.org"
 
 # Bundle edge Rails instead: gem "rails", github: "rails/rails", branch: "main"
-gem "rails", "~> 8.1.4", ">= 8.1.4.1"
+gem "rails", "~> 7.1"
 # The modern asset pipeline for Rails [https://github.com/rails/propshaft]
 gem "propshaft"
 # Use sqlite3 as the database for Active Record
@@ -18,6 +18,40 @@ gem "stimulus-rails"
 gem "cssbundling-rails"
 # Build JSON APIs with ease [https://github.com/rails/jbuilder]
 gem "jbuilder"
+
+gem "sprockets-rails"
+
+gem "bootstrap"
+
+gem "sassc-rails"
+
+gem "devise"
+
+gem "activeadmin"
+
+gem "ransack"
+
+gem "kaminari"
+
+
+gem "stripe"
+
+gem "friendly_id"
+
+gem "faker"
+
+gem "httparty"
+
+gem "nokogiri"
+
+group :development, :test do
+  gem "debug"
+  gem "rubocop", require: false
+end
+
+group :development do
+  gem "web-console"
+end
 
 # Use Active Model has_secure_password [https://guides.rubyonrails.org/active_model_basics.html#securepassword]
 # gem "bcrypt", "~> 3.1.7"
