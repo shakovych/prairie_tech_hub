@@ -26,6 +26,16 @@
   </div>
 
   <div class="mb-3">
+    <%= f.label :address, class: "form-label" %>
+    <%= f.text_field :address, class: "form-control" %>
+  </div>
+
+  <div class="mb-3">
+    <%= f.label :city, class: "form-label" %>
+    <%= f.text_field :city, class: "form-control" %>
+  </div>
+
+  <div class="mb-3">
     <%= f.label :email, class: "form-label" %>
     <%= f.email_field :email, autofocus: true, autocomplete: "email", class: "form-control" %>
   </div>
