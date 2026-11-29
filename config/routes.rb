@@ -28,6 +28,12 @@ Rails.application.routes.draw do
   resource :cart,
          only: [:show]
 
+resource :checkout,
+         only: %i[show create]
+
+resources :orders,
+          only: %i[index show]
+
 post   "/cart/add/:id",
        to: "carts#add",
        as: :add_to_cart
