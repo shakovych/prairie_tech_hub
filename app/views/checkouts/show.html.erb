@@ -64,11 +64,15 @@
 
           <div class="d-grid">
             <%= button_to(
-                  "Place Order",
-                  checkout_path,
-                  method: :post,
-                  class: "btn btn-lg btn-success"
-                ) %>
+      "Pay Securely with Stripe",
+
+      create_checkout_session_path,
+
+      method: :post,
+
+      class: "btn btn-success btn-lg w-100"
+    )
+%>
           </div>
         </div>
       </div>

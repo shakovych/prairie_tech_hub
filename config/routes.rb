@@ -54,4 +54,17 @@ delete "/cart/remove/:id",
 
   get "/contact",
       to: "pages#contact"
+
+  post "/checkout/create-session",
+     to: "checkouts#create_session",
+     as: :create_checkout_session
+
+get "/checkout/success",
+    to: "checkouts#success",
+    as: :checkout_success
+
+get "/checkout/cancel",
+    to: "checkouts#cancel",
+    as: :checkout_cancel
+
 end

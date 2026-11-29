@@ -45,6 +45,8 @@ gem "httparty"
 
 gem "nokogiri"
 
+gem "dotenv-rails"
+
 group :development, :test do
   gem "debug"
   gem "rubocop", require: false
