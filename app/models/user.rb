@@ -38,4 +38,22 @@ class User < ApplicationRecord
   def admin?
     admin
   end
+  def self.ransackable_attributes(_auth_object = nil)
+  %w[
+    id
+    email
+    first_name
+    last_name
+    admin
+    created_at
+    updated_at
+  ]
+end
+
+def self.ransackable_associations(_auth_object = nil)
+  %w[
+    province
+    orders
+  ]
+end
 end

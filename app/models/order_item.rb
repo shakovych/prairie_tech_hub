@@ -23,4 +23,23 @@ class OrderItem < ApplicationRecord
     self.line_total =
       quantity * product_price
   end
+  def self.ransackable_attributes(_auth_object = nil)
+  %w[
+    id
+    quantity
+    product_price
+    line_total
+    order_id
+    product_id
+    created_at
+    updated_at
+  ]
+end
+
+def self.ransackable_associations(_auth_object = nil)
+  %w[
+    order
+    product
+  ]
+end
 end

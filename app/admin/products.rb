@@ -12,6 +12,8 @@ ActiveAdmin.register Product do
     :image
   )
 
+  config.filters = false
+
   index do
     selectable_column
 
@@ -19,17 +21,28 @@ ActiveAdmin.register Product do
 
     column :name
 
+    column :category
+
     column :price
 
     column :stock_quantity
 
-    column :category
+    column :featured
+
+    column :on_sale
+
+    column :active
 
     actions
   end
 
-  form do |f|
+  form html: {
+    multipart: true
+  } do |f|
+
     f.inputs do
+      f.input :category
+
       f.input :name
 
       f.input :description
@@ -37,8 +50,6 @@ ActiveAdmin.register Product do
       f.input :price
 
       f.input :stock_quantity
-
-      f.input :category
 
       f.input :featured
 

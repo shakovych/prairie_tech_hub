@@ -27,4 +27,22 @@ class Order < ApplicationRecord
   def shipped?
     status == "shipped"
   end
+  def self.ransackable_attributes(_auth_object = nil)
+  %w[
+    id
+    status
+    subtotal
+    total_amount
+    user_id
+    created_at
+    updated_at
+  ]
+end
+
+def self.ransackable_associations(_auth_object = nil)
+  %w[
+    user
+    order_items
+  ]
+end
 end

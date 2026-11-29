@@ -50,4 +50,27 @@ end
       resize_to_limit: [600, 600]
     )
   end
+
+  def self.ransackable_attributes(_auth_object = nil)
+  %w[
+    id
+    name
+    description
+    price
+    stock_quantity
+    active
+    featured
+    on_sale
+    created_at
+    updated_at
+    category_id
+  ]
+end
+
+def self.ransackable_associations(_auth_object = nil)
+  %w[
+    category
+    order_items
+  ]
+end
 end
