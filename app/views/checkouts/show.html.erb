@@ -1,41 +1,77 @@
-<h1>Checkout</h1>
+<% status = (@order&.status || "pending").to_s.downcase %>
+<% badge_class = case status
+   when "paid" then "bg-success"
+   when "shipped" then "bg-primary"
+   when "cancelled" then "bg-danger"
+   else "bg-warning text-dark"
+   end %>
 
-<table class="table">
+<div class="container py-4">
+  <div class="row justify-content-center mb-3">
+    <div class="col-md-8">
+      <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+        <h1 class="mb-0">Checkout</h1>
+        <p class="mb-0">
+          Status:
+          <span class="badge <%= badge_class %>"><%= status.capitalize %></span>
+        </p>
+      </div>
+    </div>
+  </div>
 
-<tr>
-<td>Subtotal</td>
-<td>$<%= @subtotal %></td>
-</tr>
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+      <div class="card shadow">
+        <div class="card-header bg-dark text-white">
+          <h2 class="h4 mb-0">Order Summary</h2>
+        </div>
 
-<tr>
-<td>GST</td>
-<td>$<%= @gst %></td>
-</tr>
+        <div class="card-body">
+          <table class="table align-middle mb-4">
+            <tbody>
+              <tr>
+                <td>Subtotal</td>
+                <td class="text-end">$<%= number_with_precision(@subtotal.to_f, precision: 2) %></td>
+              </tr>
 
-<tr>
-<td>PST</td>
-<td>$<%= @pst %></td>
-</tr>
+              <% if @gst.to_f > 0 %>
+                <tr>
+                  <td>GST</td>
+                  <td class="text-end">$<%= number_with_precision(@gst.to_f, precision: 2) %></td>
+                </tr>
+              <% end %>
 
-<tr>
-<td>HST</td>
-<td>$<%= @hst %></td>
-</tr>
+              <% if @pst.to_f > 0 %>
+                <tr>
+                  <td>PST</td>
+                  <td class="text-end">$<%= number_with_precision(@pst.to_f, precision: 2) %></td>
+                </tr>
+              <% end %>
 
-<tr>
-<td>Total</td>
-<td>$<%= @grand_total %></td>
-</tr>
+              <% if @hst.to_f > 0 %>
+                <tr>
+                  <td>HST</td>
+                  <td class="text-end">$<%= number_with_precision(@hst.to_f, precision: 2) %></td>
+                </tr>
+              <% end %>
 
-</table>
+              <tr class="table-success">
+                <th>Total</th>
+                <th class="text-end">$<%= number_with_precision(@grand_total.to_f, precision: 2) %></th>
+              </tr>
+            </tbody>
+          </table>
 
-<%= button_to(
-      "Place Order",
-
-      checkout_path,
-
-      method: :post,
-
-      class: "btn btn-success"
-    )
-%>
+          <div class="d-grid">
+            <%= button_to(
+                  "Place Order",
+                  checkout_path,
+                  method: :post,
+                  class: "btn btn-lg btn-success"
+                ) %>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

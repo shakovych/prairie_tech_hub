@@ -3,8 +3,13 @@ Order #<%= @order.id %>
 </h1>
 
 <p>
+
 Status:
-<%= @order.status %>
+
+<span class="badge bg-warning">
+  <%= @order.status.capitalize %>
+</span>
+
 </p>
 
 <table class="table">
