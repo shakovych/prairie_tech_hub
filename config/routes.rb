@@ -18,4 +18,19 @@ Rails.application.routes.draw do
   ActiveAdmin.routes(self)
 
   root "home#index"
+
+  resources :products,
+            only: %i[index show]
+
+  resources :categories,
+            only: %i[show]
+
+  get "/search",
+      to: "search#index"
+
+  get "/about",
+      to: "pages#about"
+
+  get "/contact",
+      to: "pages#contact"
 end
