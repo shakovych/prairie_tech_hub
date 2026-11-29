@@ -1,0 +1,48 @@
+<nav>
+
+<%= link_to(
+      "Products",
+      products_path
+    )
+%>
+
+>
+
+<%= @product.name %>
+
+</nav>
+
+<h1>
+<%= @product.name %>
+</h1>
+
+<% if @product.image.attached? %>
+
+<%= image_tag(
+      @product.medium
+    )
+%>
+
+<% end %>
+
+<h3>
+$<%= @product.price %>
+</h3>
+
+<p>
+<%= @product.description %>
+</p>
+
+<p>
+
+Category:
+
+<%= link_to(
+      @product.category.name,
+      category_path(
+        @product.category
+      )
+    )
+%>
+
+</p>

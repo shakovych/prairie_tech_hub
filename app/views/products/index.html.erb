@@ -1,0 +1,44 @@
+<h1>Products</h1>
+
+<div class="mb-3">
+
+<%= link_to(
+      "On Sale",
+      products_path(filter: "sale")
+    ) %>
+
+|
+
+<%= link_to(
+      "Featured",
+      products_path(filter: "featured")
+    ) %>
+
+|
+
+<%= link_to(
+      "Recently Updated",
+      products_path(filter: "recent")
+    ) %>
+
+</div>
+
+<div class="row">
+
+<% @products.each do |product| %>
+
+<div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+
+<%= render(
+      "product",
+      product: product
+    )
+%>
+
+</div>
+
+<% end %>
+
+</div>
+
+<%= paginate @products %>

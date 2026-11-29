@@ -1,5 +1,23 @@
 <h1>Prairie Tech Hub</h1>
 
-<p>Store under construction.</p>
+<h1>Featured Products</h1>
+
+<div class="row">
+
+<% @featured_products.each do |product| %>
+
+  <div class="col-md-3 mb-4">
+
+    <%= render(
+          "products/product",
+          product: product
+        )
+    %>
+
+  </div>
+
+<% end %>
+
+</div>
 
 <%= link_to "Login", login_path %>
