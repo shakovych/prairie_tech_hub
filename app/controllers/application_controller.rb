@@ -41,4 +41,11 @@ class ApplicationController < ActionController::Base
     end
   end
 helper_method :authenticate_admin_user!
+helper_method :cart_count
+
+def cart_count
+  return 0 unless session[:cart]
+
+  session[:cart].values.sum
+end
 end

@@ -45,4 +45,17 @@ Category:
     )
 %>
 
+<%= button_to(
+      "Add To Cart",
+
+      add_to_cart_path(
+        @product
+      ),
+
+      method: :post,
+
+      class: "btn btn-success"
+    )
+%>
+
 </p>

@@ -25,6 +25,21 @@ Rails.application.routes.draw do
   resources :categories,
             only: %i[show]
 
+  resource :cart,
+         only: [:show]
+
+post   "/cart/add/:id",
+       to: "carts#add",
+       as: :add_to_cart
+
+patch  "/cart/update/:id",
+       to: "carts#update",
+       as: :update_cart
+
+delete "/cart/remove/:id",
+       to: "carts#remove",
+       as: :remove_from_cart
+
   get "/search",
       to: "search#index"
 
