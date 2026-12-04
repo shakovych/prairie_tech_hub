@@ -38,3 +38,25 @@
 !/app/assets/builds/.keep
 
 /node_modules
+
+.git
+
+.gitignore
+
+tmp/
+
+log/
+
+storage/
+
+node_modules/
+
+vendor/bundle/
+
+coverage/
+
+.env
+
+Dockerfile
+
+docker-compose.yml

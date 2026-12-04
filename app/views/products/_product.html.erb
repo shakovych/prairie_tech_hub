@@ -1,44 +1,42 @@
 <div class="card h-100 shadow-sm">
+  <% if product.image.attached? %>
+    <% begin %>
+      <%= image_tag(
+            product.thumbnail,
+            class: "card-img-top",
+            alt: product.name
+          ) %>
+    <% rescue StandardError %>
+      <%= image_tag(
+            product.image,
+            class: "card-img-top",
+            alt: product.name
+          ) %>
+    <% end %>
+  <% else %>
+    <div class="bg-light text-muted d-flex align-items-center justify-content-center" style="height: 180px;">
+      No Image Available
+    </div>
+  <% end %>
 
-<% if product.image.attached? %>
+  <div class="card-body d-flex flex-column">
+    <h5 class="card-title">
+      <%= product.name %>
+    </h5>
 
-<%= image_tag(
-      product.thumbnail,
-      class: "card-img-top"
-    )
-%>
+    <p class="text-success fw-bold">
+      $<%= number_with_precision(
+            product.price,
+            precision: 2
+          ) %>
+    </p>
 
-<% end %>
-
-<div class="card-body d-flex flex-column">
-
-<h5 class="card-title">
-<%= product.name %>
-</h5>
-
-<p class="text-success fw-bold">
-
-$<%= number_with_precision(
-      product.price,
-      precision: 2
-    )
-%>
-
-</p>
-
-<div class="mt-auto">
-
-<%= link_to(
-      "View Product",
-      product_path(product),
-
-      class:
-      "btn btn-primary w-100"
-    )
-%>
-
-</div>
-
-</div>
-
+    <div class="mt-auto">
+      <%= link_to(
+            "View Product",
+            product_path(product),
+            class: "btn btn-primary w-100"
+          ) %>
+    </div>
+  </div>
 </div>

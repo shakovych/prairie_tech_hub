@@ -49,3 +49,25 @@
 # Ignore Docker-related files
 /.dockerignore
 /Dockerfile*
+
+.git
+
+.gitignore
+
+tmp/
+
+log/
+
+storage/
+
+node_modules/
+
+vendor/bundle/
+
+coverage/
+
+.env
+
+Dockerfile
+
+docker-compose.yml
