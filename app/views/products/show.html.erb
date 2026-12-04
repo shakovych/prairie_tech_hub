@@ -1,61 +1,41 @@
-<nav>
-
-<%= link_to(
-      "Products",
-      products_path
-    )
-%>
-
->
-
-<%= @product.name %>
-
+<nav aria-label="breadcrumb" class="mb-4">
+  <%= link_to "Products", products_path %>
+  <span class="mx-1">&gt;</span>
+  <span><%= @product.name %></span>
 </nav>
 
-<h1>
-<%= @product.name %>
-</h1>
+<div class="row align-items-start g-4">
+  <div class="col-md-6">
+    <% if @product.image.attached? %>
+      <%= image_tag(
+            @product.large,
+            class: "img-fluid rounded shadow"
+          ) %>
+    <% end %>
+  </div>
 
-<% if @product.image.attached? %>
+  <div class="col-md-6">
+    <h1><%= @product.name %></h1>
 
-<%= image_tag(
-      @product.medium
-    )
-%>
+    <h2 class="text-success">
+      $<%= number_with_precision(@product.price, precision: 2) %>
+    </h2>
 
-<% end %>
+    <p><%= @product.description %></p>
 
-<h3>
-$<%= @product.price %>
-</h3>
+    <p class="mb-4">
+      <strong>Category:</strong>
+      <%= link_to(
+            @product.category.name,
+            category_path(@product.category)
+          ) %>
+    </p>
 
-<p>
-<%= @product.description %>
-</p>
-
-<p>
-
-Category:
-
-<%= link_to(
-      @product.category.name,
-      category_path(
-        @product.category
-      )
-    )
-%>
-
-<%= button_to(
-      "Add To Cart",
-
-      add_to_cart_path(
-        @product
-      ),
-
-      method: :post,
-
-      class: "btn btn-success"
-    )
-%>
-
-</p>
+    <%= button_to(
+          "Add To Cart",
+          add_to_cart_path(@product),
+          method: :post,
+          class: "btn btn-success btn-lg"
+        ) %>
+  </div>
+</div>

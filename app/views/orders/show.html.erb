@@ -6,8 +6,28 @@ Order #<%= @order.id %>
 
 Status:
 
-<span class="badge bg-warning">
-  <%= @order.status.capitalize %>
+<span class="
+badge
+
+<%= case @order.status
+
+when "paid"
+  "bg-success"
+
+when "shipped"
+  "bg-primary"
+
+when "cancelled"
+  "bg-danger"
+
+else
+  "bg-warning"
+
+end
+%>">
+
+<%= @order.status.capitalize %>
+
 </span>
 
 </p>

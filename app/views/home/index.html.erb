@@ -1,23 +1,30 @@
-<h1>Prairie Tech Hub</h1>
-
-<h1>Featured Products</h1>
-
-<div class="row">
-
-<% @featured_products.each do |product| %>
-
-  <div class="col-md-3 mb-4">
-
-    <%= render(
-          "products/product",
-          product: product
-        )
-    %>
-
-  </div>
-
-<% end %>
-
+<div class="bg-dark text-white p-5 rounded mb-5">
+  <h1>Prairie Tech Hub</h1>
+  <p class="lead">
+    Winnipeg's destination for gaming PCs, hardware, accessories, and technology products.
+  </p>
+  <%= link_to(
+        "Browse Products",
+        products_path,
+        class: "btn btn-success btn-lg"
+      ) %>
 </div>
 
-<%= link_to "Login", login_path %>
+<h2>Featured Products</h2>
+
+<div class="row">
+  <% @featured_products.each do |product| %>
+    <div class="col-md-3 mb-4">
+      <%= render(
+            "products/product",
+            product: product
+          ) %>
+    </div>
+  <% end %>
+</div>
+
+<% unless user_signed_in? %>
+  <div class="mt-3">
+    <%= link_to "Login", login_path, class: "btn btn-outline-primary" %>
+  </div>
+<% end %>

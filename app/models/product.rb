@@ -40,16 +40,22 @@ class Product < ApplicationRecord
   end
 
   def thumbnail
-    image.variant(
-      resize_to_fill: [200, 200]
-    )
+  image.variant(
+    resize_to_fill: [300, 300]
+  )
 end
 
-  def medium
-    image.variant(
-      resize_to_limit: [600, 600]
-    )
-  end
+def medium
+  image.variant(
+    resize_to_limit: [800, 800]
+  )
+end
+
+def large
+  image.variant(
+    resize_to_limit: [1400, 1400]
+  )
+end
 
   def self.ransackable_attributes(_auth_object = nil)
   %w[

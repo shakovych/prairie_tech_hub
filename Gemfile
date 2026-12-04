@@ -47,6 +47,9 @@ gem "nokogiri"
 
 gem "dotenv-rails"
 
+gem "aws-sdk-s3",
+    require: false
+
 group :development, :test do
   gem "debug"
   gem "rubocop", require: false

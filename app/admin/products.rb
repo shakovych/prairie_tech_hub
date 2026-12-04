@@ -15,52 +15,67 @@ ActiveAdmin.register Product do
   config.filters = false
 
   index do
-    selectable_column
+  selectable_column
 
-    id_column
+  id_column
 
-    column :name
-
-    column :category
-
-    column :price
-
-    column :stock_quantity
-
-    column :featured
-
-    column :on_sale
-
-    column :active
-
-    actions
+  column :image do |product|
+    if product.image.attached?
+      image_tag(
+        product.image.variant(
+          resize_to_fill: [100, 100]
+        )
+      )
+    end
   end
 
-  form html: {
-    multipart: true
-  } do |f|
+  column :name
+  column :category
+  column :price
+  column :stock_quantity
+  column :featured
+  column :on_sale
 
-    f.inputs do
-      f.input :category
+  actions
+end
 
-      f.input :name
+  form html: { multipart: true } do |f|
 
-      f.input :description
+  f.inputs do
 
-      f.input :price, input_html: { min: 0.01, step: "0.01" }
+    f.input :category
 
-      f.input :stock_quantity
+    f.input :name
 
-      f.input :featured
+    f.input :description
 
-      f.input :on_sale
+    f.input :price
 
-      f.input :active
+    f.input :stock_quantity
 
-      f.input :image,
-              as: :file
+    f.input :featured
+
+    f.input :on_sale
+
+    f.input :active
+
+    if f.object.image.attached?
+
+      div do
+        image_tag(
+          f.object.image.variant(
+            resize_to_limit: [200, 200]
+          )
+        )
+      end
+
     end
 
-    f.actions
+    f.input :image,
+            as: :file
+
   end
+
+  f.actions
+end
 end
