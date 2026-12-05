@@ -1,6 +1,6 @@
 # Prairie Tech Hub
 
-A full-stack Ruby on Rails e-commerce web application built for **WEBD-3011**. Prairie Tech Hub provides a complete online storefront with category browsing, keyword search, pagination, shopping cart management, Stripe checkout integration, customer order history, Active Storage product image uploads, and an ActiveAdmin management dashboard.
+A full-stack Ruby on Rails e-commerce web application built for **WEBD-3011**. Prairie Tech Hub provides a complete online storefront with category browsing, keyword search, pagination, shopping cart management, Stripe checkout integration, customer order history, Active Storage product image uploads, an ActiveAdmin management dashboard, and end-to-end Cypress test coverage.
 
 ---
 
@@ -15,6 +15,7 @@ A full-stack Ruby on Rails e-commerce web application built for **WEBD-3011**. P
 - [Running Locally (Without Docker)](#running-locally-without-docker)
 - [Admin Dashboard Access](#admin-dashboard-access)
 - [Stripe Checkout Testing](#stripe-checkout-testing)
+- [Cypress Testing](#cypress-testing)
 - [Useful Commands](#useful-commands)
 - [Troubleshooting](#troubleshooting)
 
@@ -27,10 +28,11 @@ A full-stack Ruby on Rails e-commerce web application built for **WEBD-3011**. P
 - **Product Image Management:** Active Storage image attachments with automatic `libvips` thumbnail generation and fallback handling.
 - **Shopping Cart:** Session-backed cart supporting item addition, quantity updates, item removal, and subtotal calculation.
 - **Stripe Payments Integration:** Secure test-mode checkout flow supporting card payments and order confirmation.
-- **Customer Accounts & Order History:** User authentication via Devise with full order tracking and itemized receipts.
+- **Customer Accounts & Order History:** User authentication via Devise (including sign-up, log-in, and log-out) with full order tracking and itemized receipts.
 - **ActiveAdmin Dashboard:** Administrative interface to create, edit, and manage products, categories, pricing, stock quantities, and uploaded images.
 - **Responsive Sticky-Footer Layout:** Flexbox-based application layout ensuring consistent footer positioning across short and tall pages.
 - **Docker Containerization:** Ready-to-run Docker and Docker Compose configuration for reproducible setup.
+- **End-to-End Testing (Cypress):** Automated browser tests verifying authentication, shopping cart workflows, and checkout flows.
 
 ---
 
@@ -46,6 +48,7 @@ A full-stack Ruby on Rails e-commerce web application built for **WEBD-3011**. P
 | **Admin Interface** | ActiveAdmin & Formtastic |
 | **File & Image Processing** | Active Storage, `image_processing`, `libvips` |
 | **Payments** | Stripe Ruby SDK |
+| **Testing** | Cypress |
 | **Containerization** | Docker & Docker Compose |
 
 ---
@@ -60,6 +63,7 @@ prairie_tech_hub/
 │   ├── models/             # ActiveRecord models, validations, and Active Storage attachments
 │   └── views/              # ERB templates, layouts, and shared partials (navbar, footer, product cards)
 ├── config/                 # Routes, initializers (Stripe, Devise, ActiveAdmin), and environments
+├── cypress/                # Cypress E2E test specs, fixtures, and support files
 ├── db/                     # Migrations, schema.rb, and seeds.rb
 ├── docker/
 │   └── development.env     # Environment variables for Docker Compose
@@ -67,6 +71,7 @@ prairie_tech_hub/
 ├── Dockerfile              # Container image definition
 ├── docker-compose.yml      # Multi-container / service orchestration
 ├── entrypoint.sh           # Container startup script (clears PID, runs pending migrations)
+├── package.json            # Node / Cypress scripts and devDependencies
 └── README.md               # Project documentation
 ```
 
@@ -85,7 +90,7 @@ Choose either **Docker** or a **local Ruby environment**:
 - Bundler
 - SQLite3 (`sqlite3` and `libsqlite3-dev`)
 - `libvips` (`libvips-dev` on Ubuntu/Debian) for Active Storage image thumbnails
-- Node.js & Yarn (for asset compilation)
+- Node.js & npm/Yarn
 
 ---
 
@@ -206,6 +211,42 @@ When completing an order through the checkout page in test mode, use Stripe's st
 
 ---
 
+## Cypress Testing
+
+### Open Cypress UI
+```bash
+npm run cy:open
+```
+
+### Run Tests (Headless)
+```bash
+npm run cy:run
+```
+
+### Tests Included
+- Login Happy Path
+- Login Unhappy Path
+- Add To Cart
+- Update Cart Quantity
+- Remove Cart Item
+- Checkout (`checkout.cy.js`) & Login (`login.cy.js`) specs
+
+### Phase 10 Testing Workflow (With Docker)
+1. Start the application container:
+   ```bash
+   docker compose up
+   ```
+2. Open a second terminal in the project root and launch Cypress:
+   ```bash
+   npm run cy:open
+   ```
+   *(Expected: Cypress Launchpad opens.)*
+3. Choose **E2E Testing**.
+4. Run `login.cy.js` and confirm it shows **PASS**.
+5. Run `checkout.cy.js` and confirm it shows **PASS**.
+
+---
+
 ## Useful Commands
 
 | Task | Docker Command (Port `3001`) | Local Command (Port `3000`) |
@@ -217,6 +258,8 @@ When completing an order through the checkout page in test mode, use Stripe's st
 | **Run migrations** | `docker compose exec web bundle exec rails db:migrate` | `rails db:migrate` |
 | **Seed database** | `docker compose exec web bundle exec rails db:seed` | `rails db:seed` |
 | **Rails console** | `docker compose exec web bundle exec rails console` | `rails console` |
+| **Open Cypress UI** | `npm run cy:open` | `npm run cy:open` |
+| **Run Cypress tests** | `npm run cy:run` | `npm run cy:run` |
 | **View containers** | `docker ps` | — |
 
 ---
@@ -227,6 +270,11 @@ When completing an order through the checkout page in test mode, use Stripe's st
   Add your Linux/WSL user to the `docker` group and refresh your session:
   ```bash
   sudo usermod -aG docker $USER && newgrp docker
+  ```
+- **Cypress missing shared libraries on Ubuntu/WSL (e.g., `libasound.so.2`):**
+  Install the required system libraries and re-verify Cypress:
+  ```bash
+  sudo apt-get update && sudo apt-get install -y libasound2t64 && npx cypress verify
   ```
 - **Product thumbnails not rendering:**
   Ensure `libvips` (`libvips-dev`) is installed in your environment or Docker image, then restart the server.
