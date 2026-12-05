@@ -49,7 +49,7 @@ gem "nokogiri"
 
 gem "dotenv-rails"
 
-gem "minitest", "~> 5.25"
+gem "minitest", "~> 6.1"
 
 group :production do
   gem "pg"
