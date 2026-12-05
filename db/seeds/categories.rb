@@ -1,4 +1,4 @@
-Category.destroy_all
+
 
 Category.create!(
 [
