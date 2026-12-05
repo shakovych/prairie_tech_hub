@@ -1,0 +1,44 @@
+name: Rails CI
+
+on:
+
+  push:
+
+  pull_request:
+
+jobs:
+
+  test:
+
+    runs-on: ubuntu-latest
+
+    steps:
+
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Ruby
+        uses: ruby/setup-ruby@v1
+
+        with:
+          ruby-version: 3.4
+
+          bundler-cache: true
+
+      - name: Install Node
+        uses: actions/setup-node@v4
+
+        with:
+          node-version: 20
+
+      - name: Install NPM Packages
+        run: npm install
+
+      - name: Install Gems
+        run: bundle install
+
+      - name: Run Database Migrations
+        run: bundle exec rails db:migrate
+
+      - name: Run Tests
+        run: bundle exec rails test

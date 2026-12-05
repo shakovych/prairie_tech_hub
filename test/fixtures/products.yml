@@ -4,8 +4,14 @@
 # model remove the "{}" from the fixture names and add the columns immediately
 # below each fixture, per the syntax in the comments below
 #
-one: {}
-# column: value
-#
-two: {}
-# column: value
+gpu_one:
+  name: Radeon RX 7800 XT
+  description: High-refresh 1440p graphics card
+  price: 649.99
+  category: graphics_cards
+
+keyboard_one:
+  name: Mechanical Keychron K2
+  description: Compact wireless mechanical keyboard
+  price: 119.99
+  category: peripherals

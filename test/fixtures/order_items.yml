@@ -4,8 +4,13 @@
 # model remove the "{}" from the fixture names and add the columns immediately
 # below each fixture, per the syntax in the comments below
 #
-one: {}
-# column: value
-#
-two: {}
-# column: value
+item_one:
+  order: order_one
+  product: gpu_one
+  quantity: 1
+
+
+item_two:
+  order: order_two
+  product: keyboard_one
+  quantity: 1

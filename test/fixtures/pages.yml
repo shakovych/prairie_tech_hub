@@ -4,8 +4,12 @@
 # model remove the "{}" from the fixture names and add the columns immediately
 # below each fixture, per the syntax in the comments below
 #
-one: {}
-# column: value
-#
-two: {}
-# column: value
+about:
+  title: About Prairie Tech Hub
+  slug: about
+  content: Welcome to Prairie Tech Hub.
+
+contact:
+  title: Contact Us
+  slug: contact
+  content: Reach out to our support team.

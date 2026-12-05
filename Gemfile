@@ -47,6 +47,8 @@ gem "nokogiri"
 
 gem "dotenv-rails"
 
+gem "minitest", "~> 5.25"
+
 gem "aws-sdk-s3",
     require: false
 
