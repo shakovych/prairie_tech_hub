@@ -1,18 +1,15 @@
 class StripeCheckoutService
-
   def initialize(user, cart)
     @user = user
     @cart = cart
   end
 
   def create_session
-
     products =
       Product.find(@cart.keys)
 
     line_items =
       products.map do |product|
-
         quantity =
           @cart[product.id.to_s].to_i
 
@@ -30,7 +27,6 @@ class StripeCheckoutService
 
           quantity: quantity
         }
-
       end
 
     app_host =
@@ -40,7 +36,7 @@ class StripeCheckoutService
       )
 
     Stripe::Checkout::Session.create(
-      allowed_payment_method_types: ["card"],
+      allowed_payment_method_types: [ "card" ],
       line_items: line_items,
       mode: "payment",
 
@@ -50,6 +46,5 @@ class StripeCheckoutService
       cancel_url:
         "#{app_host}/checkout/cancel"
     )
-
   end
 end

@@ -47,7 +47,6 @@ class OrderBuilderService
       )
 
     products.each do |product|
-
       quantity =
         @cart[product.id.to_s]
 
@@ -67,7 +66,6 @@ class OrderBuilderService
         line_total:
           quantity * product.price
       )
-
     end
 
     order

@@ -22,7 +22,7 @@ ActiveAdmin.register Product do
       if product.image.attached?
         image_tag(
           product.image.variant(
-            resize_to_fill: [100, 100]
+            resize_to_fill: [ 100, 100 ]
           )
         )
       end
@@ -64,7 +64,7 @@ ActiveAdmin.register Product do
         div do
           image_tag(
             f.object.image.variant(
-              resize_to_limit: [200, 200]
+              resize_to_limit: [ 200, 200 ]
             )
           )
         end

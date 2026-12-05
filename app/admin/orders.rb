@@ -1,11 +1,9 @@
 ActiveAdmin.register Order do
-
   permit_params :status
 
   config.filters = false
 
   index do
-
     selectable_column
 
     id_column
@@ -22,9 +20,7 @@ ActiveAdmin.register Order do
   end
 
   form do |f|
-
     f.inputs do
-
       f.input :status,
               as: :select,
               collection: [
@@ -33,10 +29,8 @@ ActiveAdmin.register Order do
                 "shipped",
                 "cancelled"
               ]
-
     end
 
     f.actions
   end
-
 end

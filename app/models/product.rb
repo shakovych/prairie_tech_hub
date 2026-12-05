@@ -41,19 +41,19 @@ class Product < ApplicationRecord
 
   def thumbnail
   image.variant(
-    resize_to_fill: [300, 300]
+    resize_to_fill: [ 300, 300 ]
   )
 end
 
 def medium
   image.variant(
-    resize_to_limit: [800, 800]
+    resize_to_limit: [ 800, 800 ]
   )
 end
 
 def large
   image.variant(
-    resize_to_limit: [1400, 1400]
+    resize_to_limit: [ 1400, 1400 ]
   )
 end
 

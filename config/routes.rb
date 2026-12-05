@@ -26,7 +26,7 @@ Rails.application.routes.draw do
             only: %i[show]
 
   resource :cart,
-         only: [:show]
+         only: [ :show ]
 
 resource :checkout,
          only: %i[show create]
@@ -66,5 +66,4 @@ get "/checkout/success",
 get "/checkout/cancel",
     to: "checkouts#cancel",
     as: :checkout_cancel
-
 end

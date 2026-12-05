@@ -1,9 +1,7 @@
 require "test_helper"
 
 class OrderTest < ActiveSupport::TestCase
-
   test "status must be valid" do
-
     order = Order.new(
       status: "invalid_status"
     )
@@ -11,7 +9,5 @@ class OrderTest < ActiveSupport::TestCase
     assert_not(
       order.valid?
     )
-
   end
-
 end
