@@ -58,14 +58,40 @@
                   class: "btn btn-sm #{current_page?(orders_path) ? 'btn-primary' : 'btn-outline-light'} rounded-pill px-3 fw-semibold"
                 ) %>
           </li>
-        <% end %>
 
-        <% if user_signed_in? && current_user.admin? %>
+          <% if current_user.admin? %>
+            <li class="nav-item ms-lg-1">
+              <%= link_to(
+                    "Admin",
+                    "/admin",
+                    class: "btn btn-sm #{current_page?('/admin') ? 'btn-warning text-dark' : 'btn-outline-warning'} rounded-pill px-3 fw-semibold"
+                  ) %>
+            </li>
+          <% end %>
+
+          <li class="nav-item ms-lg-1">
+            <%= button_to(
+                  "Log Out",
+                  destroy_user_session_path,
+                  method: :delete,
+                  class: "btn btn-sm btn-outline-danger rounded-pill px-3 fw-semibold",
+                  form: { class: "d-inline" }
+                ) %>
+          </li>
+        <% else %>
           <li class="nav-item ms-lg-1">
             <%= link_to(
-                  "Admin",
-                  "/admin",
-                  class: "btn btn-sm #{current_page?('/admin') ? 'btn-warning text-dark' : 'btn-outline-warning'} rounded-pill px-3 fw-semibold"
+                  "Log In",
+                  new_user_session_path,
+                  class: "btn btn-sm #{current_page?(new_user_session_path) ? 'btn-light text-dark' : 'btn-outline-light'} rounded-pill px-3 fw-semibold"
+                ) %>
+          </li>
+
+          <li class="nav-item ms-lg-1">
+            <%= link_to(
+                  "Sign Up",
+                  new_user_registration_path,
+                  class: "btn btn-sm #{current_page?(new_user_registration_path) ? 'btn-primary' : 'btn-outline-primary'} rounded-pill px-3 fw-semibold"
                 ) %>
           </li>
         <% end %>
