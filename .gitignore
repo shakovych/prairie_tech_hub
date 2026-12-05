@@ -60,3 +60,4 @@ coverage/
 Dockerfile
 
 docker-compose.yml
+docker/development.env
