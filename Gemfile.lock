@@ -549,7 +549,7 @@ DEPENDENCIES
   solid_cache
   solid_queue
   sprockets-rails
-  sqlite3 (>= 2.1)
+  sqlite3 (~> 2.1)
   stimulus-rails
   stripe
   thruster
