@@ -49,6 +49,8 @@ gem "dotenv-rails"
 
 gem "minitest", "~> 5.25"
 
+gem "pg"
+
 gem "aws-sdk-s3",
     require: false
 
